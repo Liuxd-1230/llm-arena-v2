@@ -1,14 +1,16 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './shared/components/Layout';
+import { WelcomePage } from './features/dimensions/WelcomePage';
+import { DimensionPage } from './features/dimensions/DimensionPage';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <div className="text-center py-20">
-          <h1 className="text-4xl font-bold mb-4">LLM Arena v2</h1>
-          <p className="text-gray-400">大模型能力盲测评估平台</p>
-        </div>
+        <Routes>
+          <Route path="/" element={<WelcomePage />} />
+          <Route path="/dim/:dimId" element={<DimensionPage />} />
+        </Routes>
       </Layout>
     </BrowserRouter>
   );
