@@ -7,6 +7,7 @@ import { CompareTable } from './features/results/CompareTable';
 import { RadarChart } from './features/results/RadarChart';
 import { EntriesPage } from './features/entries/EntriesPage';
 import { ImportExport } from './features/settings/ImportExport';
+import { ApiConfig } from './features/settings/ApiConfig';
 import { RevealModal } from './shared/components/RevealModal';
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/compare" element={<CompareTable />} />
           <Route path="/radar" element={<RadarChart />} />
           <Route path="/entries" element={<EntriesPage />} />
+          <Route path="/api-config" element={<ApiConfig />} />
         </Routes>
         <RevealModal open={showReveal} onClose={() => setShowReveal(false)} />
       </Layout>
