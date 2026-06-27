@@ -18,6 +18,8 @@ if %errorlevel% neq 0 (
 if not exist "node_modules" (
     echo [1/3] Installing dependencies...
     call npm install
+    cd server && call npm install && cd ..
+    cd client && call npm install && cd ..
     echo.
 )
 
