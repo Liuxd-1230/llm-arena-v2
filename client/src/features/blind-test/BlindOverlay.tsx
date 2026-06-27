@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useArenaStore } from '../../stores/arena';
 import { useUIStore } from '../../stores/ui';
+import { IframePreview } from '../../shared/components/IframePreview';
 
 export function BlindOverlay() {
   const { blindQueue, blindIdx, nextBlind, resetBlind, updateScore } = useArenaStore();
@@ -83,11 +84,20 @@ export function BlindOverlay() {
 
       {/* Content */}
       <div className="flex-1 overflow-auto p-8">
-        <div className="max-w-3xl mx-auto">
-          <pre className="whitespace-pre-wrap font-sans text-gray-200 leading-relaxed">
-            {current.answer}
-          </pre>
-        </div>
+        {current.dim === 'code_frontend' ? (
+          <div className="max-w-4xl mx-auto h-[600px]">
+            <IframePreview
+              code={current.answer}
+              className="w-full h-full rounded-lg overflow-hidden border border-gray-800"
+            />
+          </div>
+        ) : (
+          <div className="max-w-3xl mx-auto">
+            <pre className="whitespace-pre-wrap font-sans text-gray-200 leading-relaxed">
+              {current.answer}
+            </pre>
+          </div>
+        )}
       </div>
 
       {/* Score bar */}

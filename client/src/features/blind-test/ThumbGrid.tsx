@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useArenaStore } from '../../stores/arena';
 import { useUIStore } from '../../stores/ui';
+import { IframePreview } from '../../shared/components/IframePreview';
 import type { Entry } from '@shared/types';
 
 export function ThumbGrid() {
   const { blindQueue, resetBlind, updateScore } = useArenaStore();
   const showToast = useUIStore((s) => s.showToast);
   const [selectedEntry, setSelectedEntry] = useState<Entry | null>(null);
+  const [previewEntry, setPreviewEntry] = useState<Entry | null>(null);
   const [score, setScore] = useState('');
   const [note, setNote] = useState('');
 
@@ -65,7 +67,7 @@ export function ThumbGrid() {
           {blindQueue.map((entry) => (
             <div
               key={entry.id}
-              onClick={() => setSelectedEntry(entry)}
+              onClick={() => setPreviewEntry(entry)}
               className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition-all ${
                 entry.score
                   ? 'border-green-500/50'
@@ -74,10 +76,9 @@ export function ThumbGrid() {
             >
               {/* Thumbnail */}
               <div className="aspect-video bg-gray-900 flex items-center justify-center">
-                <iframe
-                  srcDoc={entry.answer}
-                  className="w-full h-full pointer-events-none"
-                  sandbox=""
+                <IframePreview
+                  code={entry.answer}
+                  className="w-full h-full"
                 />
               </div>
 
@@ -129,6 +130,42 @@ export function ThumbGrid() {
             >
               评分
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Fullscreen preview modal */}
+      {previewEntry && (
+        <div className="fixed inset-0 z-[60] bg-gray-950 flex flex-col">
+          <div className="flex items-center justify-between p-4 border-b border-gray-800">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setPreviewEntry(null)}
+                className="text-gray-400 hover:text-white"
+              >
+                <i className="ri-close-line text-xl" />
+              </button>
+              <span className="font-mono text-sm">{previewEntry.blindId}</span>
+            </div>
+            <button
+              onClick={() => {
+                const win = window.open('', '_blank');
+                if (win) {
+                  win.document.write(previewEntry.answer);
+                  win.document.close();
+                }
+              }}
+              className="text-sm px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded"
+            >
+              <i className="ri-external-link-line mr-1" />
+              新窗口打开
+            </button>
+          </div>
+          <div className="flex-1">
+            <IframePreview
+              code={previewEntry.answer}
+              className="w-full h-full"
+            />
           </div>
         </div>
       )}
