@@ -1,1 +1,75 @@
 @import "tailwindcss";
+
+/* Light theme */
+[data-theme="light"] {
+  --color-gray-950: #f9fafb;
+  --color-gray-900: #f3f4f6;
+  --color-gray-800: #e5e7eb;
+  --color-gray-700: #d1d5db;
+  --color-gray-600: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-400: #4b5563;
+  --color-gray-300: #374151;
+  --color-gray-200: #1f2937;
+  --color-white: #000000;
+  --color-black: #ffffff;
+}
+
+[data-theme="light"] .bg-gray-950 {
+  background-color: #f9fafb;
+}
+
+[data-theme="light"] .text-white {
+  color: #111827;
+}
+
+[data-theme="light"] .text-gray-400 {
+  color: #4b5563;
+}
+
+[data-theme="light"] .text-gray-500 {
+  color: #6b7280;
+}
+
+[data-theme="light"] .bg-gray-900 {
+  background-color: #f3f4f6;
+}
+
+[data-theme="light"] .bg-gray-800 {
+  background-color: #e5e7eb;
+}
+
+[data-theme="light"] .border-gray-800 {
+  border-color: #d1d5db;
+}
+
+[data-theme="light"] .border-gray-700 {
+  border-color: #9ca3af;
+}
+
+/* Custom styles */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}

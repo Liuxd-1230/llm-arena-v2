@@ -1,6 +1,7 @@
 import { Sidebar } from './Sidebar';
 import { Toast } from './Toast';
 import { useUIStore } from '../../stores/ui';
+import { useTheme } from '../hooks/useTheme';
 
 interface Props {
   children: React.ReactNode;
@@ -9,6 +10,7 @@ interface Props {
 
 export function Layout({ children, headerRight }: Props) {
   const { sidebarOpen, toggleSidebar } = useUIStore();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
@@ -25,6 +27,15 @@ export function Layout({ children, headerRight }: Props) {
             <i className="ri-menu-line text-xl" />
           </button>
           <span className="font-bold">LLM Arena</span>
+          <div className="ml-auto">
+            <button
+              onClick={toggleTheme}
+              className="text-gray-400 hover:text-white transition-colors"
+              title={theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'}
+            >
+              <i className={theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line'} />
+            </button>
+          </div>
         </header>
 
         {/* Header controls bar */}
