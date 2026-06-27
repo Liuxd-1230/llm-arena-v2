@@ -13,7 +13,7 @@ export interface Entry {
 export interface ScoreResult {
   total_score: number;
   max_score: number;
-  breakdown: Record<string, boolean>;
+  breakdown: Record<string, boolean | number>;
   comment?: string;
   auto?: boolean;
 }
@@ -34,6 +34,7 @@ export interface Dimension {
   desc: string;
   autoScore: boolean;
   scoreFn?: string;
+  isCode?: boolean;
 }
 
 export interface Difficulty {
