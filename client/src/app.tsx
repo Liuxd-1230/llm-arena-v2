@@ -11,6 +11,7 @@ import { ApiConfig } from './features/settings/ApiConfig';
 import { JudgePanel } from './features/scoring/JudgePanel';
 import { RevealModal } from './shared/components/RevealModal';
 import { BlindTestStart } from './features/blind-test/BlindTestStart';
+import { ApiRunner } from './features/runner/ApiRunner';
 
 export default function App() {
   const [showReveal, setShowReveal] = useState(false);
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/judge" element={<JudgePanel />} />
           <Route path="/blind" element={<BlindTestStart />} />
           <Route path="/api-config" element={<ApiConfig />} />
+          <Route path="/runner" element={<ApiRunner />} />
         </Routes>
         <RevealModal open={showReveal} onClose={() => setShowReveal(false)} />
       </Layout>

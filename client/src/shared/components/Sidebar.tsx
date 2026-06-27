@@ -120,6 +120,18 @@ export function Sidebar() {
           </Link>
 
           <Link
+            to="/runner"
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              location.pathname === '/runner'
+                ? 'bg-gray-800 text-white'
+                : 'text-gray-400 hover:bg-gray-800/50 hover:text-white'
+            }`}
+          >
+            <i className="ri-play-circle-line" />
+            <span>API 答题</span>
+          </Link>
+
+          <Link
             to="/blind"
             className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
               location.pathname === '/blind'
