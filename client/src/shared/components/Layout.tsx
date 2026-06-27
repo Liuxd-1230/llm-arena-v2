@@ -4,9 +4,10 @@ import { useUIStore } from '../../stores/ui';
 
 interface Props {
   children: React.ReactNode;
+  headerRight?: React.ReactNode;
 }
 
-export function Layout({ children }: Props) {
+export function Layout({ children, headerRight }: Props) {
   const { sidebarOpen, toggleSidebar } = useUIStore();
 
   return (
@@ -25,6 +26,13 @@ export function Layout({ children }: Props) {
           </button>
           <span className="font-bold">LLM Arena</span>
         </header>
+
+        {/* Header controls bar */}
+        {headerRight && (
+          <div className="flex items-center justify-end gap-3 px-6 py-3 bg-gray-900 border-b border-gray-800">
+            {headerRight}
+          </div>
+        )}
 
         {/* Page content */}
         <main className="p-6">
