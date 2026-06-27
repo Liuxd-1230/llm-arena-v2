@@ -10,6 +10,7 @@ import { ImportExport } from './features/settings/ImportExport';
 import { ApiConfig } from './features/settings/ApiConfig';
 import { JudgePanel } from './features/scoring/JudgePanel';
 import { RevealModal } from './shared/components/RevealModal';
+import { BlindTestStart } from './features/blind-test/BlindTestStart';
 
 export default function App() {
   const [showReveal, setShowReveal] = useState(false);
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/radar" element={<RadarChart />} />
           <Route path="/entries" element={<EntriesPage />} />
           <Route path="/judge" element={<JudgePanel />} />
+          <Route path="/blind" element={<BlindTestStart />} />
           <Route path="/api-config" element={<ApiConfig />} />
         </Routes>
         <RevealModal open={showReveal} onClose={() => setShowReveal(false)} />
