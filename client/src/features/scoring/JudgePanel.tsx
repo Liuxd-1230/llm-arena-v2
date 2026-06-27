@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useArenaStore } from '../../stores/arena';
 import { useUIStore } from '../../stores/ui';
 import type { Entry, ScoreResult } from '@shared/types';
+import { DIAMOND_RUBRICS } from '../../data/rubrics';
 
 interface ApiProfile {
   name: string;
@@ -20,7 +21,11 @@ function loadProfiles(): ApiProfile[] {
 }
 
 function buildJudgePrompt(entry: Entry): string {
-  return `你是一个专业的AI评测专家。请对以下AI模型的回答进行评分。
+  const rubric = DIAMOND_RUBRICS[entry.questionName];
+
+  if (!rubric) {
+    // Generic prompt for non-diamond questions
+    return `你是一个专业的AI评测专家。请对以下AI模型的回答进行评分。
 
 ## 评测维度
 ${entry.dim}
@@ -48,6 +53,48 @@ ${entry.answer}
   "expression": <0-15>,
   "creativity": <0-10>,
   "comment": "<简短评语>"
+}`;
+  }
+
+  // Diamond question with specific rubric
+  const criteriaDesc = rubric.criteria.map((c, i) => {
+    const checkpoints = c.checkpoints.map((cp) => `  - ${cp}`).join('\n');
+    return `${i + 1}. ${c.name}（${c.maxScore}分）
+   ${c.description}
+   评分检查点：
+${checkpoints}`;
+  }).join('\n\n');
+
+  return `你是一个专业的AI评测专家。请严格按照以下评分标准对回答进行评分。
+
+## 题目
+${entry.questionName}
+
+## 模型回答
+${entry.answer}
+
+## 评分标准（总分 ${rubric.totalMax} 分）
+
+${criteriaDesc}
+
+## 评分规则
+1. 逐项检查每个检查点，检查点通过则给该项满分，否则酌情扣分
+2. 每个维度的得分不得超过该维度的满分
+3. 总分 = 各维度得分之和，不得超过 ${rubric.totalMax}
+4. 不要因为答案"看起来不错"就给高分，必须逐项核对检查点
+5. 如果答案缺少要求的内容，该项得 0 分
+
+## 输出格式
+请先逐项分析每个维度的得分理由，然后输出JSON：
+
+分析过程：
+[逐项分析]
+
+最终评分：
+{
+  ${rubric.criteria.map((c) => `"${c.name}": <0-${c.maxScore}>`).join(',\n  ')},
+  "total_score": <0-${rubric.totalMax}>,
+  "comment": "<一句话总结>"
 }`;
 }
 
@@ -151,16 +198,30 @@ export function JudgePanel() {
 
         const result = JSON.parse(jsonMatch[0]);
 
-        const score: ScoreResult = {
-          total_score: Math.min(100, Math.max(0, result.total_score || 0)),
-          max_score: 100,
-          breakdown: {
+        // Build breakdown: for diamond rubrics, use rubric criteria names as keys;
+        // for generic prompts, use the standard keys
+        const rubric = DIAMOND_RUBRICS[entry.questionName];
+        let breakdown: Record<string, boolean | number>;
+        if (rubric) {
+          breakdown = {};
+          for (const c of rubric.criteria) {
+            breakdown[c.name] = result[c.name] ?? 0;
+          }
+        } else {
+          breakdown = {
             accuracy: result.accuracy,
             completeness: result.completeness,
             logic: result.logic,
             expression: result.expression,
             creativity: result.creativity,
-          },
+          };
+        }
+
+        const maxScore = rubric ? rubric.totalMax : 100;
+        const score: ScoreResult = {
+          total_score: Math.min(maxScore, Math.max(0, result.total_score || 0)),
+          max_score: maxScore,
+          breakdown,
           comment: result.comment || '',
           auto: false,
         };
