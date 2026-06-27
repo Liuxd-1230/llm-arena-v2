@@ -1,9 +1,9 @@
 import express from 'express';
 import cors from 'cors';
-import { rateLimit } from './middleware/rateLimit.js';
-import stateRoutes from './routes/state.js';
-import llmRoutes from './routes/llm.js';
-import modelsRoutes from './routes/models.js';
+import { rateLimit } from './middleware/rateLimit';
+import stateRoutes from './routes/state';
+import llmRoutes from './routes/llm';
+import modelsRoutes from './routes/models';
 
 const app = express();
 const PORT = process.env.PORT || 3001;

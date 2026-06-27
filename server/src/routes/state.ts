@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { auth } from '../middleware/auth.js';
-import { readState, writeState } from '../storage.js';
+import { auth } from '../middleware/auth';
+import { readState, writeState } from '../storage';
 
 const router = Router();
 
