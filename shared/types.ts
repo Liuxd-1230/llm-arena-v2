@@ -32,8 +32,6 @@ export interface Dimension {
   icon: string;
   color: string;
   desc: string;
-  autoScore: boolean;
-  scoreFn?: string;
   isCode?: boolean;
 }
 

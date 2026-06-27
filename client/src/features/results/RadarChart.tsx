@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Radar,
   RadarChart as RechartRadar,
@@ -16,8 +17,29 @@ const COLORS = ['#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#ef4444', '#ec4899'
 export function RadarChart() {
   const entries = useArenaStore((s) => s.entries);
   const revealed = useArenaStore((s) => s.revealed);
+  const [selectedModels, setSelectedModels] = useState<Set<string>>(new Set());
 
   const models = [...new Set(entries.map((e) => e.model))];
+
+  // Initialize all models as selected on first render
+  if (selectedModels.size === 0 && models.length > 0) {
+    setSelectedModels(new Set(models));
+  }
+
+  const toggleModel = (model: string) => {
+    setSelectedModels((prev) => {
+      const next = new Set(prev);
+      if (next.has(model)) {
+        next.delete(model);
+      } else {
+        next.add(model);
+      }
+      return next;
+    });
+  };
+
+  const showAll = () => setSelectedModels(new Set(models));
+  const hideAll = () => setSelectedModels(new Set());
 
   if (models.length === 0) {
     return (
@@ -29,9 +51,11 @@ export function RadarChart() {
     );
   }
 
+  const activeModels = models.filter((m) => selectedModels.has(m));
+
   const data = DIMS.map((dim) => {
-    const point: Record<string, string | number> = { dimension: dim.name, fullMark: 100 };
-    models.forEach((model) => {
+    const point: Record<string, any> = { dimension: dim.name, fullMark: 100 };
+    activeModels.forEach((model) => {
       const dimEntries = entries.filter(
         (e) => e.model === model && e.dim === dim.id && e.score
       );
@@ -48,6 +72,48 @@ export function RadarChart() {
     <div>
       <h1 className="text-3xl font-bold mb-8">雷达图</h1>
 
+      {/* Model selector */}
+      <div className="mb-6 p-4 bg-gray-900/50 rounded-xl border border-gray-800">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-sm text-gray-400">选择模型</span>
+          <div className="flex gap-2">
+            <button
+              onClick={showAll}
+              className="text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded transition-colors"
+            >
+              全选
+            </button>
+            <button
+              onClick={hideAll}
+              className="text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded transition-colors"
+            >
+              全不选
+            </button>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {models.map((model, i) => {
+            const isSelected = selectedModels.has(model);
+            const displayName = revealed ? model : `#${String(i + 1).padStart(3, '0')}`;
+            return (
+              <button
+                key={model}
+                onClick={() => toggleModel(model)}
+                className={`px-3 py-1.5 rounded-lg text-sm transition-all ${
+                  isSelected
+                    ? 'text-white'
+                    : 'bg-gray-800 text-gray-500 opacity-50'
+                }`}
+                style={isSelected ? { backgroundColor: COLORS[i % COLORS.length] } : {}}
+              >
+                {displayName}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Chart */}
       <div className="bg-gray-900/50 rounded-xl border border-gray-800 p-6">
         <div className="w-full h-[500px]">
           <ResponsiveContainer>
@@ -70,20 +136,21 @@ export function RadarChart() {
                   color: '#f3f4f6',
                 }}
               />
-              {models.map((model, i) => (
-                <Radar
-                  key={model}
-                  name={revealed ? model : `#${String(i + 1).padStart(3, '0')}`}
-                  dataKey={model}
-                  stroke={COLORS[i % COLORS.length]}
-                  fill={COLORS[i % COLORS.length]}
-                  fillOpacity={0.15}
-                  strokeWidth={2}
-                />
-              ))}
-              <Legend
-                wrapperStyle={{ color: '#9ca3af' }}
-              />
+              {activeModels.map((model, i) => {
+                const originalIndex = models.indexOf(model);
+                return (
+                  <Radar
+                    key={model}
+                    name={revealed ? model : `#${String(originalIndex + 1).padStart(3, '0')}`}
+                    dataKey={model}
+                    stroke={COLORS[originalIndex % COLORS.length]}
+                    fill={COLORS[originalIndex % COLORS.length]}
+                    fillOpacity={0.15}
+                    strokeWidth={2}
+                  />
+                );
+              })}
+              <Legend wrapperStyle={{ color: '#9ca3af' }} />
             </RechartRadar>
           </ResponsiveContainer>
         </div>

@@ -22,7 +22,7 @@ export function WelcomePage() {
             </div>
             <p className="text-gray-400 text-sm">{dim.desc}</p>
             <div className="mt-3 text-xs text-gray-500">
-              {dim.autoScore ? '⚡ 自动评分' : '👁️ 盲测评分'}
+              👁️ 盲测评分
             </div>
           </Link>
         ))}
