@@ -108,6 +108,18 @@ export function Sidebar() {
           </Link>
 
           <Link
+            to="/judge"
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+              location.pathname === '/judge'
+                ? 'bg-gray-800 text-white'
+                : 'text-gray-400 hover:bg-gray-800/50 hover:text-white'
+            }`}
+          >
+            <i className="ri-robot-2-line" />
+            <span>AI Judge</span>
+          </Link>
+
+          <Link
             to="/api-config"
             className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
               location.pathname === '/api-config'
