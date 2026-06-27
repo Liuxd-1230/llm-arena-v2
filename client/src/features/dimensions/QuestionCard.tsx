@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Question, Difficulty } from '@shared/types';
 import { CollectPanel } from './CollectPanel';
 import { useArenaStore } from '../../stores/arena';
+import { buildFullPrompt } from '../../shared/utils/longContext';
 
 interface Props {
   question: Question;
@@ -27,6 +28,9 @@ export function QuestionCard({ question, diff }: Props) {
           {question.isCode && (
             <span className="text-xs px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded">代码</span>
           )}
+          {question.dim === 'long_context' && (
+            <span className="text-xs px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded">长文本</span>
+          )}
         </div>
         <div className="flex items-center gap-3">
           {entryCount > 0 && (
@@ -50,11 +54,14 @@ export function QuestionCard({ question, diff }: Props) {
 
           {/* Copy button */}
           <button
-            onClick={() => navigator.clipboard.writeText(question.prompt)}
+            onClick={() => {
+              const fullPrompt = buildFullPrompt(question.prompt, question.name);
+              navigator.clipboard.writeText(fullPrompt);
+            }}
             className="mb-4 px-3 py-1.5 text-sm border border-gray-700 rounded-lg hover:bg-gray-800 transition-colors flex items-center gap-2"
           >
             <i className="ri-file-copy-line" />
-            复制 Prompt
+            {question.dim === 'long_context' ? '复制完整 Prompt（含文档）' : '复制 Prompt'}
           </button>
 
           {/* Collect panel */}

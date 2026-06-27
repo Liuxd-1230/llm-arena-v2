@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useArenaStore } from '../../stores/arena';
 import { useUIStore } from '../../stores/ui';
 import { DIMS, DIFFS, QS } from '../../data/questions';
+import { buildFullPrompt } from '../../shared/utils/longContext';
 
 interface ApiProfile {
   name: string;
@@ -69,6 +70,7 @@ export function ApiRunner() {
       });
 
       try {
+        const promptToSend = buildFullPrompt(question.prompt, question.name);
         const response = await fetch('/api/llm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -77,7 +79,7 @@ export function ApiRunner() {
             api_key: profile.apiKey,
             model: profile.model,
             messages: [
-              { role: 'user', content: question.prompt },
+              { role: 'user', content: promptToSend },
             ],
             temperature: 0.7,
           }),
